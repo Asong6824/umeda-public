@@ -1,0 +1,101 @@
+import { TAB_LABEL_KEY } from '@/lib/tabLabels';
+import { defineSettings, type SettingsSearchModule } from './settingsSearchTypes';
+
+/** Static search metadata owned by this settings module; no component mounting or IPC. */
+export const remoteControlSettings = defineSettings({
+  relay: {
+    id: 'remoteControl.relay',
+    isVisible: ({ mode }) => mode === 'cloud' || mode === 'local',
+    tab: 'remote-control',
+    targetId: 'settings-search-target-remote-relay',
+    titleKey: 'settings.remoteControl.relay.route.title',
+    sectionKey: 'settings.sections.remoteControl',
+    aliases: [
+      'relay',
+      'self-hosted relay',
+      'connection route',
+      '中转',
+      '自建中转',
+      '中转服务',
+      '连接线路',
+    ],
+  },
+  cloudRelay: {
+    id: 'remoteControl.cloudRelay',
+    isVisible: ({ mode }) => mode === 'local',
+    tab: 'remote-control',
+    targetId: 'settings-search-target-cloud-relay',
+    titleKey: 'settings.remoteControl.relay.workers.title',
+    descriptionKey: 'settings.remoteControl.relay.workers.hint',
+    sectionKey: 'settings.sections.remoteControl',
+    aliases: ['Cloudflare', 'Workers', 'Umeda'],
+  },
+  devices: {
+    id: 'remoteControl.devices',
+    isVisible: ({ mode }) => mode === 'cloud' || mode === 'local',
+    tab: 'remote-control',
+    targetId: 'settings-search-target-remote-devices',
+    titleKey: 'settings.remoteControl.sections.myDevices',
+    sectionKey: 'settings.sections.remoteControl',
+    keywordKeys: ['settings.devices.cleanOffline', 'settings.devices.cleanOfflineTitle'],
+    aliases: ['device link', 'devices', '设备互联', '我的设备'],
+  },
+  devicesKeepAwake: {
+    id: 'settings.devices.keepAwake',
+    fallbackTargetId: 'settings-panel-remote-control',
+    tab: 'remote-control',
+    targetId: 'settings-search-settings-devices-keepAwake',
+    titleKey: 'settings.devices.keepAwake',
+    sectionKey: 'settings.sections.remoteControl',
+    descriptionKey: 'settings.devices.keepAwakeHint',
+  },
+  awayGuard: {
+    id: 'settings.windowBehavior.awayGuard.label',
+    fallbackTargetId: 'settings-panel-remote-control',
+    tab: 'remote-control',
+    targetId: 'settings-search-away-guard',
+    titleKey: 'settings.windowBehavior.awayGuard.label',
+    aliases: ['锁屏', '防窥', '遮挡屏幕', 'lock screen', 'privacy screen'],
+    sectionKey: 'settings.sections.remoteControl',
+    descriptionKey: 'settings.windowBehavior.awayGuard.hint',
+    isVisible: ({ platform }) => platform === 'darwin',
+  },
+  awayGuardDelay: {
+    id: 'settings.windowBehavior.awayGuard.delay.label',
+    fallbackTargetId: 'settings-panel-remote-control',
+    tab: 'remote-control',
+    targetId: 'settings-search-away-guard-delay',
+    titleKey: 'settings.windowBehavior.awayGuard.delay.label',
+    sectionKey: 'settings.sections.remoteControl',
+    descriptionKey: 'settings.windowBehavior.awayGuard.delay.hint',
+    options: [
+      { value: '30', labelKey: 'settings.windowBehavior.awayGuard.delay.30' },
+      { value: '60', labelKey: 'settings.windowBehavior.awayGuard.delay.60' },
+      { value: '120', labelKey: 'settings.windowBehavior.awayGuard.delay.120' },
+      { value: '300', labelKey: 'settings.windowBehavior.awayGuard.delay.300' },
+      { value: 'system', labelKey: 'settings.windowBehavior.awayGuard.delay.system' },
+    ],
+    isVisible: ({ platform }) => platform === 'darwin',
+  },
+  ssh: {
+    id: 'remoteControl.ssh',
+    tab: 'remote-control',
+    targetId: 'settings-search-target-remote-ssh',
+    titleKey: 'settings.remoteControl.sections.ssh',
+    sectionKey: 'settings.sections.remoteControl',
+    aliases: ['SSH', 'SSH host', 'SSH hosts', 'SSH主机', 'remote host', '远程主机', '主机'],
+  },
+  remoteControl: {
+    id: 'remoteControl',
+    tab: 'remote-control',
+    targetId: 'settings-panel-remote-control',
+    titleKey: TAB_LABEL_KEY['remote-control'],
+    sectionKey: 'settings.sections.remoteControl',
+  },
+});
+
+export default {
+  id: 'remote-control',
+  order: 2,
+  entries: Object.values(remoteControlSettings),
+} satisfies SettingsSearchModule;

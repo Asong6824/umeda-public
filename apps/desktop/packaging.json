@@ -1,0 +1,15 @@
+{
+  "displayName": "Umeda",
+  "executableNameByRegion": {
+    "cn": "Umeda",
+    "global": "Umeda",
+    "dev": "UmedaDev"
+  },
+  "linuxExecutableNameByRegion": {
+    "cn": "Umeda",
+    "global": "Umeda",
+    "dev": "UmedaDev"
+  },
+  "artifactBasename": "umeda",
+  "product": "umeda-desktop"
+}

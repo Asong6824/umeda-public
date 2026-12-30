@@ -1,0 +1,121 @@
+/* Scoped Obsidian-style live-preview overrides for the Work detail pane editor.
+ * Keeps PlaintextEditor's full-screen file-viewer chrome untouched while giving
+ * the embedded Markdown body a quiet active-line wash, accent syntax markers,
+ * and clean rendered wikilinks without focus rings, dashed boxes, or floating toolbars. */
+.work-md-editor {
+  min-height: 140px;
+}
+
+.work-md-editor .cm-editor {
+  height: auto;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.work-md-editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+.work-md-editor .cm-scroller {
+  overflow: visible;
+  line-height: 1.65;
+}
+
+.work-md-editor .cm-content {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  min-height: 140px;
+  caret-color: var(--accent-emphasis);
+}
+
+.work-md-editor .cm-cursor,
+.work-md-editor .cm-dropCursor {
+  border-left-color: var(--accent-emphasis);
+  border-left-width: 2px;
+}
+
+.work-md-editor .cm-line {
+  line-height: 1.65;
+  padding: 2px 0;
+}
+
+.work-md-editor .cm-md-active-line:not(.cm-md-quote-line):not(.cm-md-fence-line) {
+  background-color: var(--surface-hover-soft);
+  border-radius: 8px;
+  padding-left: 6px;
+  padding-right: 6px;
+  margin-left: -6px;
+  margin-right: -6px;
+}
+
+.work-md-editor .cm-md-syntax-marker {
+  font-family: var(--app-font-code, var(--app-font-code-default));
+  font-weight: 600;
+  color: var(--accent-emphasis);
+  margin-right: 1px;
+}
+
+.work-md-editor .cm-md-wikilink-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--msg-link);
+  vertical-align: -2px;
+  margin-right: 3px;
+}
+
+.work-md-editor .cm-md-wikilink,
+.work-md-editor .cm-md-extlink {
+  color: var(--msg-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--msg-link) 38%, transparent);
+}
+
+.work-md-editor .cm-md-strikethrough,
+.work-md-editor .cm-md-task-done {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+
+.work-md-editor .cm-md-heading-line {
+  color: var(--text-primary);
+  font-weight: 600;
+  padding-top: 0.65em;
+  padding-bottom: 0.15em;
+}
+
+.work-md-editor .cm-md-heading-1 {
+  font-size: 1.25em;
+  line-height: 1.3;
+}
+
+.work-md-editor .cm-md-heading-2 {
+  font-size: 1.125em;
+  line-height: 1.35;
+}
+
+.work-md-editor .cm-md-heading-3,
+.work-md-editor .cm-md-heading-4,
+.work-md-editor .cm-md-heading-5,
+.work-md-editor .cm-md-heading-6 {
+  font-size: 1em;
+  line-height: 1.45;
+}
+
+.work-md-editor .cm-md-quote-line {
+  color: var(--text-secondary);
+  border-left: 2px solid var(--accent-emphasis);
+  background-color: var(--surface-elevated-soft);
+  padding: 4px 12px;
+  border-radius: 0 4px 4px 0;
+}
+
+.work-md-editor .cm-md-marker-checked {
+  color: var(--status-success);
+}
+
+.work-md-editor .cm-md-marker-unchecked {
+  color: var(--text-secondary);
+}

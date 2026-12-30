@@ -1,0 +1,46 @@
+// Template for deploying your own Umeda Cloudflare Worker relay.
+// In the public repository this file is pre-copied to `wrangler.jsonc`.
+// Quick steps (run from the repository root after `pnpm install` or
+// `ELECTRON_SKIP_BINARY_DOWNLOAD=1 XDT_SKIP_AGENT_BIN_INSTALL=1 pnpm install --filter @umeda/device-link-relay...`):
+//   1. Edit `name` and `r2_buckets[0].bucket_name` below to be unique to your Cloudflare account.
+//   2. Enable R2 once in Cloudflare Dashboard, then create the bucket:
+//      `pnpm --filter @umeda/device-link-relay exec wrangler r2 bucket create <bucket_name>`
+//   3. Set a strong shared secret (REQUIRED — relay fails closed HTTP 503 without it):
+//      `SECRET="$(openssl rand -hex 32)"; printf '%s' "$SECRET" | pnpm --filter @umeda/device-link-relay exec wrangler secret put UMEDA_RELAY_SECRET`
+//   4. Deploy: `pnpm --filter @umeda/device-link-relay exec wrangler deploy`
+//   5. Enter your Worker URL (or custom domain in mainland China) and secret in
+//      Umeda Desktop -> Settings -> Remote Connection -> Configure self-hosted relay,
+//      then click Mobile QR and scan from Umeda Mobile.
+// Full guide: packages/device-link-relay/README.md (EN) / README.zh-CN.md (中文)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "umeda-relay",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-11-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+  "vars": {
+    "UMEDA_AUTH_MODE": "none"
+  },
+  "r2_buckets": [
+    {
+      "binding": "UMEDA_VAULT",
+      "bucket_name": "umeda-vault"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "UMEDA_RELAY", "class_name": "UmedaRelay" },
+      { "name": "UMEDA_WORK", "class_name": "UmedaWork" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["UmedaRelay"] },
+    { "tag": "v2", "new_sqlite_classes": ["UmedaWork"] }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}

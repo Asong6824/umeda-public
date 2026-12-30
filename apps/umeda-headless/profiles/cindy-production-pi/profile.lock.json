@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen",
+  "profileId": "cindy-production-pi",
+  "profileFile": "profile.example.json",
+  "profileFileSha256": "6b94dc610ec7aa59f459e743838db40fee1d4ba6af3e679bfa98fd8d1ffd8f0f",
+  "profileDigest": "e890a141eb5313d68e236460d3e39025dacd8cb3a7668cdfb55dec5e33536aac",
+  "systemPromptDigest": "5cbf8dae6e6e1accdd7bc7cb3f4bdd5b4d56b64e095264574eaeae3e1b18b3a3",
+  "agentBinaryVersion": "1.4.0",
+  "cindyUpstreamCommit": "fa3fc88d37d205ea993a67d85612fa9a5436fae5"
+}
